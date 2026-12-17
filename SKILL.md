@@ -280,8 +280,8 @@ Only when `.venv/` or `node_modules/` is missing. Ask the owner before installin
      - Colour moods read in a wide shot (heads about 7% of the frame width): fear, cold, disgust, sad and furious
        read. Anger and love were not checked that small. Shy, embarrassed and surprise are marks only and need a
        medium shot.
-   - Then run `tools/build_toon.py projects/<slug>` and `node scripts/cast_sheet.mjs projects/<slug>` (writes
-     `cast_sheet.png`).
+   - Then run `tools/build_toon.py projects/<slug>` (writes `web/toon.js`, and `web/cast.js`, the CAST table that
+     story.js imports) and `node scripts/cast_sheet.mjs projects/<slug>` (writes `cast_sheet.png`).
    - Compare with `characters/sheets/` and `reference/ricks-study/chars.jpg` when the private study is restored.
    - Horror entity: copy `horror/horror_cast.js` into `projects/<slug>/`.
      - build_toon.py bundles every `*_cast.js`, so `T.whiteLady(g, { state, t, float, tilt })` reaches toon.js.
@@ -368,7 +368,7 @@ Only when `.venv/` or `node_modules/` is missing. Ask the owner before installin
 9. **Sets** (RULEBOOK 22b, 49, docs/08). **Default: three.js.**
    - **A. three.js (default):** build every set in real 3D geometry, with the engine's ink (or the soft look's
      light), depth-of-field and grade passes and the painted textures from `paint.js` (more painters in
-     `examples/parol/web/npaint.js` and `cpaint.js`).
+     `examples/parol/web/npaint.js`).
      - Same bar as docs/08: real architecture, a textured ground with clutter, props in every corner, something alive,
        haze and depth of field, and story-driven light.
      - Only the characters are flat cards; every prop and FX is real geometry.

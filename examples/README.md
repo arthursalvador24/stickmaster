@@ -3,8 +3,9 @@
 Each folder holds the code of a project made on the first PC, without frames, audio, voice takes or renders. To run
 one, scaffold a project with `tools/new_project.py <slug>`, copy the folder's files over `projects/<slug>/`, then run
 `tools/build_toon.py projects/<slug>`. The scripts expect to sit in `projects/<slug>/` (they reach the kit through
-`../../`). The parol and zz-horror-look engines load `fonts/LilitaOne.ttf` from `web/`: copy `tools/fonts/` into the
-project's `web/fonts/`.
+`../../`). The parol, zz-horror-look and zz-emotions engines load `fonts/LilitaOne.ttf` from `web/`: copy
+`tools/fonts/` into the project's `web/fonts/`. `build_toon.py` also writes `web/cast.js`, the CAST table the stories
+import.
 
 ## parol: a full original Short (Tagalog, delivered 2026-12-13)
 
@@ -13,7 +14,7 @@ project's `web/fonts/`.
   and the Blender export hook (`prep`, `window.__X`).
 - `web/story.js`, `web/world.js`, `parol_cast.js` (and `web/cast.js`, its CAST table): a whole story in the current
   structure (SHOTS, XF, camAt, lights, actors), its sets and its cast.
-- `web/npaint.js`, `web/cpaint.js`: painted textures, all our own and deterministic.
+- `web/npaint.js`: painted textures, all our own and deterministic.
 - `take.py` + `words.py`: the one-request ElevenLabs take with timestamps, and the word times from its alignment (the
   route for Tagalog or any non-English video). `VOICE_ID` is empty on purpose: set it per project after the owner's
   pick. Parol's own take is not here and must never be voiced again.
@@ -29,15 +30,15 @@ project's `web/fonts/`.
 
 A night road with a balete, candles, two spot-lit lamps and fog, the white lady and one living character.
 - `web/main.js` (imports `world.js` and `story.js`), `web/world.js`, `web/npaint.js`.
-- `web/story.js` is `horror/horror_story_sample.js`; copy it in as `web/story.js`. `horror/horror_cast.js` draws the
-  white lady; `zz-horror-look_cast.js` is the living cast.
+- `web/story.js` is `horror/horror_story_sample.js`; copy it in as `web/story.js`. Copy `horror/horror_cast.js` into
+  the project too: it draws the white lady. `zz-horror-look_cast.js` is the living cast.
 
 ## zz-emotions: moods and acting (not a video)
 
 - `web/story.js`: every acting helper and mood in use, and the non-horror camera rules (full shot, slow follow,
   6-frame dissolves).
-- `web/main.js`: an earlier engine with the moving dissolve. Its `world.js` and `npaint.js` are the same files as
-  zz-horror-look's.
+- `web/main.js`: an earlier engine with the moving dissolve. It also needs `world.js` and `npaint.js`: copy them in
+  from `zz-horror-look/web/` (the same files).
 - `zz-emotions_cast.js`: a cast with mood states for the sheet.
 
 ## zz-motion: the rig test bench (not a video)
