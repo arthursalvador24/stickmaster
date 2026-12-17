@@ -1,0 +1,33 @@
+# secrets and per-machine installs
+.env
+LOCAL.md
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+
+# the owner's videos and voice takes (never in this public repo)
+projects/
+Voiceovers/
+
+# sound files: licensed downloads, kept per machine; the two logs stay tracked so they can be downloaded again
+SFX/**
+!SFX/
+!SFX/music_log.md
+!SFX/mixkit/
+!SFX/mixkit/SOURCES.md
+
+# private study material (restored from the owner's research zip, never pushed)
+reference/
+characters/sheets/
+research/
+
+# renders and media
+blender/demo/
+frames*/
+stills*/
+out/
+*.wav
+*.mp3
+*.mp4
+*.exr

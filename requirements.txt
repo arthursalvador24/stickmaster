@@ -1,0 +1,9 @@
+# The kit's Python packages, for a Python 3.12 venv in .venv (see SKILL.md, "First run on a new machine").
+# Versions are the ones the first PC ran (2026-12).
+numpy==2.5.5
+scipy==1.18.1
+soundfile==0.14.0
+pyloudnorm==0.2.0
+opencv-python==5.1.0.95
+pillow==13.0.0
+faster-whisper==1.2.1
